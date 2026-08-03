@@ -3,10 +3,11 @@
 > **Your money, fully revealed.**
 
 [![Status](https://img.shields.io/badge/status-active%20development-brightgreen)]()
+[![Development](https://img.shields.io/badge/development-in%20progress-orange)]()
 [![License](https://img.shields.io/badge/license-MIT-blue)]()
 [![Python](https://img.shields.io/badge/python-3.11+-3776AB?logo=python&logoColor=white)]()
-[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)]()
-[![dbt](https://img.shields.io/badge/dbt-Analytics-FF694B?logo=dbt&logoColor=white)]()
+[![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)]()
+[![dbt](https://img.shields.io/badge/dbt-analytics-FF694B?logo=dbt&logoColor=white)]()
 
 ---
 
@@ -14,17 +15,48 @@
 
 **NumiClear** is an AI-powered payment transparency platform that helps users understand where their money actually goes.
 
-Modern payments are fragmented across UPI apps, bank accounts, wallets, subscriptions, cards, and foreign transactions. Hidden markups, cashback conditions, maintenance charges, and recurring payments make it difficult for consumers to know the true cost of every transaction.
+Modern payments are fragmented across UPI apps, bank accounts, wallets, subscriptions, cards, and international transactions. Hidden markups, cashback conditions, recurring payments, and complex fee structures make it difficult for users to understand the true cost of every purchase.
 
-NumiClear combines **Data Engineering, Machine Learning, Analytics Engineering, and Full-Stack Development** into one unified platform that ingests transaction data, uncovers hidden costs, predicts better payment options, and explains spending in plain language.
+NumiClear is being built as a **production-style full-stack data platform** that combines **Data Engineering, Analytics Engineering, Machine Learning, and Full-Stack Development** to ingest financial data, uncover hidden costs, recommend smarter payment decisions, and explain spending in plain language.
 
-The project is designed as a production-style portfolio demonstrating end-to-end engineering—from ingestion pipelines to analytics dashboards and AI-powered recommendations.
+The goal is to demonstrate modern software engineering practices while solving a real-world financial transparency problem.
+
+---
+
+# 🚧 Project Status
+
+This project is currently under active development.
+
+## ✅ Completed
+
+- Repository architecture
+- Monorepo project structure
+- Initial system design
+- Technical documentation
+- Development roadmap
+
+## 🚧 In Progress
+
+- FastAPI backend
+- Synthetic transaction generator
+- Hidden fee calculation engine
+- Database schema
+- Analytics models
+
+## 📅 Planned
+
+- React dashboard
+- AI transaction classifier
+- Cashback extraction engine
+- Wallet aggregation
+- Subscription analytics
+- Production deployment
 
 ---
 
 # 🎯 Problem Statement
 
-Millions of people use multiple payment methods every month:
+Consumers now use multiple payment methods every month:
 
 - UPI
 - Credit Cards
@@ -32,69 +64,64 @@ Millions of people use multiple payment methods every month:
 - Wallets
 - Net Banking
 - International Cards
+- Buy Now Pay Later
 - Subscriptions
 
 Yet users still struggle to answer simple questions:
 
 - Where did my money actually go?
-- Which payment method cost me the least?
-- Which cashback offer was genuinely worth using?
-- How much did hidden forex markups cost me?
+- Which payment method was cheapest?
+- Which cashback offer was actually worth using?
+- How much did hidden forex charges cost me?
 - Which subscriptions should I cancel?
 - Why doesn't my bank statement match my expenses?
 
-Existing finance apps mainly visualize transactions.
+Most finance apps visualize transactions.
 
 **NumiClear explains them.**
 
 ---
 
-# 🚀 Core Features
+# 🚀 Planned Features
 
-## 🌍 1. True Forex Cost Engine
+## 🌍 True Forex Cost Engine
 
-International payments often advertise:
+Estimate the real cost of international transactions by considering:
 
-> "Zero Forex Markup"
-
-while still charging:
-
-- Dynamic Currency Conversion
-- Processing Fees
-- Card Network Charges
-- Bank Spreads
+- Bank spreads
+- Network fees
 - GST
-- Hidden Exchange Margins
+- Dynamic Currency Conversion
+- Processing charges
+- Hidden markups
 
-NumiClear calculates the **true effective exchange rate** and recommends the cheapest payment option before making the transaction.
+Recommend the most cost-effective payment method before a purchase.
 
 ---
 
-## 💳 2. Smart Cashback Decoder
+## 💳 Smart Cashback Decoder
 
-Users upload:
+Upload:
 
-- screenshots
+- Screenshots
 - PDFs
-- promotional offers
-- emails
+- Promotional emails
+- Offer pages
 
-NumiClear extracts:
+Automatically extract:
 
-- minimum spend
-- merchant restrictions
-- validity
-- payment network
-- exclusions
-- real cashback percentage
-
-instead of making users read pages of fine print.
+- Cashback amount
+- Minimum spend
+- Merchant restrictions
+- Validity
+- Exclusions
+- Effective savings
 
 ---
 
-## 📊 3. Unified Spending Dashboard
+## 📊 Unified Spending Dashboard
 
-Aggregate spending across
+Aggregate spending across:
 
 - UPI
 - Wallets
@@ -102,223 +129,133 @@ Aggregate spending across
 - Debit Cards
 - Bank Accounts
 
-View:
+Visualize:
 
-- spending trends
-- monthly categories
-- recurring expenses
-- fee history
-- cashback earned
-- savings generated
-
----
-
-## 🤖 4. AI Transaction Classification
-
-Raw transaction descriptions often look like:
-
-```
-UPI-9847328-AMZNPAY-XYZ
-```
-
-NumiClear converts them into
-
-```
-Amazon Pay
-Shopping
-```
-
-using NLP-based merchant normalization.
+- Monthly spending
+- Category breakdowns
+- Hidden fees
+- Cashback earned
+- Savings generated
+- Wallet balances
 
 ---
 
-## 📈 5. Expense Intelligence
+## 🤖 AI Transaction Classification
 
-Automatically identify
-
-- spending spikes
-- duplicate charges
-- recurring subscriptions
-- hidden fees
-- unusual merchant activity
-
----
-
-## 🔁 6. Subscription Manager
-
-Track subscriptions including
-
-- Netflix
-- Spotify
-- Prime
-- Cloud Services
-- Mobile Recharge
-- OTT
-- Insurance
-
-Receive reminders before renewal and estimate annual subscription costs.
-
----
-
-## 💰 7. Wallet Consolidation
-
-View balances from multiple wallets in one dashboard.
-
-Examples include:
-
-- Paytm
-- PhonePe
-- Google Pay
-- Amazon Pay
-- Mobikwik
-
-instead of checking every application individually.
-
----
-
-# 🏗 System Architecture
-
-```
-                     External Sources
-                           │
-      ┌────────────────────┼────────────────────┐
-      │                    │                    │
-      ▼                    ▼                    ▼
-
-   Bank CSVs         SMS Transactions      Cashback Offers
-
-            ─────────────────────────────────────
-
-                    Data Ingestion Layer
-
-         Python • Pandas • FastAPI • ETL Pipelines
-
-                            │
-
-                            ▼
-
-                  Data Transformation Layer
-
-         Cleaning
-         Standardization
-         Merchant Mapping
-         Currency Conversion
-         Category Assignment
-
-                            │
-
-                            ▼
-
-                 Analytics Warehouse
-
-             PostgreSQL / DuckDB
-
-                            │
-
-         ┌──────────────────┼─────────────────┐
-         ▼                  ▼                 ▼
-
-    dbt Models        ML Pipelines      Feature Store
-
-         ▼                  ▼                 ▼
-
-  Hidden Fees      Cashback Decoder    Merchant NLP
-
-                            │
-
-                            ▼
-
-                  FastAPI Backend APIs
-
-                            │
-
-                            ▼
-
-                 React Dashboard Frontend
-
-                            │
-
-                            ▼
-
-                    End User Insights
-```
-
----
-
-# 🧠 Machine Learning Components
-
-## Merchant Classification
-
-Predicts merchant names from noisy transaction descriptions.
+Convert raw transaction descriptions into clean merchant names and categories using NLP.
 
 Example:
 
 ```
-UPI123-AMZN
+UPI-9847328-AMZNPAY
 
 ↓
 
-Amazon
+Amazon Pay
+
+Shopping
 ```
 
 ---
 
-## Cashback Extraction
+## 📈 Expense Intelligence
 
-Uses LLMs or Transformer models to extract
+Identify:
 
-- eligibility
-- cashback amount
-- validity
-- exclusions
-
-from promotional text.
-
----
-
-## Hidden Fee Prediction
-
-Estimates
-
-- forex spread
-- bank markup
-- processing cost
-- GST
-
-to determine actual transaction cost.
+- Duplicate transactions
+- Spending spikes
+- Hidden charges
+- Recurring subscriptions
+- Unusual merchant activity
 
 ---
 
-## Spending Categorization
+## 🔁 Subscription Manager
 
-Automatically labels transactions as
+Track recurring payments.
 
-- Food
-- Shopping
-- Healthcare
-- Utilities
-- Travel
-- Entertainment
-- Education
+Receive reminders before renewals.
+
+Estimate annual subscription costs.
 
 ---
 
-## Anomaly Detection
+## 💰 Wallet Consolidation
 
-Detects
+View balances from multiple wallets in a single dashboard for a unified financial overview.
 
-- duplicate payments
-- abnormal spending
-- suspicious recurring charges
-- unusual merchant behavior
+---
+
+# 🏗 Planned System Architecture
+
+```text
+                    External Data Sources
+                            │
+     ┌──────────────────────┼──────────────────────┐
+     ▼                      ▼                      ▼
+
+ Bank Statements      SMS Transactions      Cashback Offers
+
+                 Data Ingestion Layer
+
+              Python • ETL • Pandas
+
+                        │
+
+                        ▼
+
+            Data Transformation Layer
+
+      Cleaning • Validation • Standardization
+
+                        │
+
+                        ▼
+
+              PostgreSQL / DuckDB
+
+                        │
+
+      ┌─────────────────┼─────────────────┐
+      ▼                 ▼                 ▼
+
+   dbt Models      ML Pipelines      Feature Store
+
+      ▼                 ▼                 ▼
+
+Analytics APIs     AI Services     Recommendation Engine
+
+                        │
+
+                        ▼
+
+                FastAPI REST API
+
+                        │
+
+                        ▼
+
+                 React Dashboard
+```
+
+---
+
+# 🧠 Planned Machine Learning Components
+
+- Merchant Classification
+- Cashback Offer Extraction
+- Spending Categorization
+- Hidden Fee Prediction
+- Subscription Detection
+- Anomaly Detection
 
 ---
 
 # 📊 Analytics Engineering
 
-Built using **dbt**.
+Analytics will be built using **dbt Core**.
 
-Example Models
+Planned models include:
 
 ```
 stg_transactions
@@ -350,20 +287,16 @@ dim_users
 ↓
 
 dim_merchants
-
-↓
-
-Executive Dashboard
 ```
 
-Example metrics:
+Planned dashboard metrics:
 
 - Monthly Spend
 - Hidden Fees Saved
 - Cashback Efficiency
-- Category Trends
+- Merchant Analytics
+- Spending Trends
 - Wallet Usage
-- Merchant Frequency
 - Subscription Costs
 
 ---
@@ -378,93 +311,54 @@ Example metrics:
 - Alembic
 - Pydantic
 
----
-
 ## Data Engineering
 
 - Pandas
-- DuckDB
 - PostgreSQL
+- DuckDB
 - Airflow
 - Prefect
-
----
 
 ## Machine Learning
 
 - Scikit-Learn
 - Hugging Face Transformers
-- MLflow
-- OpenAI API
 - Sentence Transformers
-
----
+- MLflow
 
 ## Analytics
 
 - dbt Core
 - SQL
-- DuckDB
-- PostgreSQL
-
----
 
 ## Frontend
 
 - React
 - TypeScript
-- Recharts
 - Tailwind CSS
-
----
+- Recharts
 
 ## Infrastructure
 
 - Docker
 - Docker Compose
 - GitHub Actions
-- Git
 
 ---
 
 # 📁 Repository Structure
 
-```
+```text
 NumiClear
 │
 ├── api/
-│   ├── routes/
-│   ├── main.py
-│   └── __init__.py
-│
 ├── analytics/
-│   ├── models/
-│   │   ├── marts/
-│   │   └── staging/
-│   ├── seeds/
-│   └── dbt_project.yml
-│
 ├── data/
-│   ├── ingestion/
-│   ├── transformation/
-│   └── synthetic/
-│
-├── ml/
-│   ├── models/
-│   ├── notebooks/
-│   └── inference/
-│
-├── web/
-│   └── src/
-│
 ├── docs/
-│   └── architecture.md
-│
 ├── infra/
-│
+├── ml/
+├── web/
 ├── .github/
-│   └── workflows/
-│
 ├── docker-compose.yml
 ├── requirements.txt
 └── README.md
@@ -472,134 +366,165 @@ NumiClear
 
 ---
 
-# 🚦 Project Roadmap
+# 🌐 Planned API Endpoints
 
-## Phase 1
+```http
+GET    /health
+GET    /transactions
+POST   /transactions/upload
+POST   /compute-hidden-fees
+POST   /cashback/decode
+GET    /dashboard
+```
 
-- Repository Setup
+---
+
+# 🗄 Planned Database Schema
+
+Core entities:
+
+- Users
+- Transactions
+- Cards
+- Wallets
+- Merchants
+- Forex Rates
+- Cashback Offers
+- Subscriptions
+
+---
+
+# 🧱 Engineering Principles
+
+- Modular Architecture
+- API-First Development
+- Clean Code
+- Domain-Driven Design
+- Version-Controlled Analytics
+- Testable ETL Pipelines
+- Containerized Development
+- Infrastructure as Code
+
+---
+
+# 🎯 Repository Goals
+
+- Demonstrate production-grade Data Engineering
+- Showcase scalable backend architecture
+- Build reusable APIs
+- Apply Analytics Engineering with dbt
+- Integrate Machine Learning into financial workflows
+- Follow modern software engineering best practices
+
+---
+
+# 🚦 Development Roadmap
+
+### Phase 1
+
+- Repository setup
 - Architecture
-- FastAPI Skeleton
-- Docker
-- GitHub Actions
+- Documentation
+- FastAPI skeleton
 
----
+### Phase 2
 
-## Phase 2
+- Data ingestion
+- Synthetic dataset generator
+- Database schema
 
-- Transaction Ingestion
-- Synthetic Data Generator
-- Merchant Mapping
-- Currency Conversion
+### Phase 3
 
----
+- Hidden fee engine
+- Wallet aggregation
+- Cashback parser
 
-## Phase 3
-
-- Hidden Fee Engine
-- Cashback Engine
-- Wallet Aggregation
-
----
-
-## Phase 4
+### Phase 4
 
 - Machine Learning
-- Merchant Classification
-- NLP Pipeline
-- Spending Prediction
+- Merchant classifier
+- NLP pipeline
 
----
+### Phase 5
 
-## Phase 5
+- dbt analytics
+- Data warehouse
+- Dashboard metrics
 
-- dbt Analytics Models
-- Data Warehouse
-- Dashboard Metrics
+### Phase 6
 
----
-
-## Phase 6
-
-- React Dashboard
+- React frontend
 - Authentication
-- User Profiles
-- Reports
+- Reporting
+
+### Phase 7
+
+- Docker deployment
+- CI/CD
+- Monitoring
+- Documentation
 
 ---
 
-## Phase 7
+# 📸 Screenshots
 
-- Production Deployment
-- Monitoring
-- CI/CD
-- Documentation
+Dashboard previews will be added as development progresses.
+
+---
+
+# 🚀 Live Demo
+
+Coming Soon
+
+---
+
+# 📚 API Documentation
+
+Coming Soon
 
 ---
 
 # 📌 Example Use Cases
 
-### International Traveler
-
-Compare actual forex costs before making a payment.
-
----
-
-### Student
-
-Track subscriptions and monthly expenses.
+- International travelers comparing forex costs
+- Students tracking monthly spending
+- Freelancers reconciling transactions
+- Families managing subscriptions
+- Professionals optimizing cashback and payment methods
 
 ---
 
-### Freelancer
-
-Reconcile bank statements automatically.
-
----
-
-### Family
-
-View all wallets and recurring bills in one dashboard.
-
----
-
-### Finance Enthusiast
-
-Understand hidden charges and optimize cashback earnings.
-
----
-
-# 📈 Future Enhancements
+# 🔮 Future Enhancements
 
 - OCR Receipt Scanner
 - Voice Expense Assistant
-- Investment Tracking
 - Budget Forecasting
+- Investment Tracking
 - Credit Score Insights
-- Bill Negotiation Suggestions
 - AI Financial Coach
-- Open Banking Integration
-- Real-time Bank APIs
+- Open Banking APIs
 - Multi-Currency Support
 
 ---
 
-# 🎓 Learning Objectives
+# 💼 Skills Demonstrated
 
-NumiClear is intentionally designed to showcase practical skills in
-
+- Python
+- FastAPI
+- SQL
+- PostgreSQL
+- Docker
 - Data Engineering
 - Analytics Engineering
 - Machine Learning
-- API Development
-- SQL
 - ETL Pipelines
-- Docker
-- Cloud Deployment
-- Data Warehousing
+- REST APIs
+- dbt
+- Pandas
+- GitHub Actions
+- React
+- TypeScript
 - System Design
-- Software Architecture
-
-rather than focusing on a single technology.
 
 ---
 
@@ -607,7 +532,7 @@ rather than focusing on a single technology.
 
 Contributions, ideas, and discussions are welcome.
 
-Future contribution guidelines and issue templates will be added as the project evolves.
+Contribution guidelines will be added as the project matures.
 
 ---
 
@@ -621,18 +546,18 @@ This project will be released under the MIT License.
 
 **Sangram Keshari Ghose**
 
-Computer Science Engineer • Data Engineer • AI Engineer
+Computer Science Engineering Student | Data Engineering | AI Engineering
 
-Building data-intensive products that combine analytics, machine learning, and scalable backend systems.
-
----
-
-# ⭐ Project Vision
-
-NumiClear aims to become an intelligent financial transparency platform that transforms fragmented payment data into actionable insights through modern data engineering and artificial intelligence.
-
-The goal is not just to track expenses—but to help users **understand every rupee they spend**.
+Building scalable data-intensive applications that combine analytics, machine learning, and modern backend engineering.
 
 ---
 
-> **Currently under active development. Follow the repository to watch the platform evolve from architecture to production-ready AI-powered financial intelligence.**
+# ⭐ Vision
+
+NumiClear aims to become an intelligent financial transparency platform that transforms fragmented payment data into actionable insights using Data Engineering, Analytics Engineering, and Artificial Intelligence.
+
+Rather than simply tracking expenses, NumiClear is being built to help users **understand every rupee they spend**.
+
+---
+
+> **This repository is under active development. New features, APIs, analytics models, and dashboards will be added incrementally as the project evolves into a production-ready financial intelligence platform.**
